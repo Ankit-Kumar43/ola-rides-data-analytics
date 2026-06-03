@@ -1,0 +1,57 @@
+# Ola Rides Data Analytics Project 🚕
+
+## Project Overview
+Is project me maine **Ola Rides** ke dataset ka use karke ride-sharing business ke key performance indicators (KPIs) aur trends ko analyze kiya hai. Is project ka main maqsad ride cancellations, customer satisfaction, revenue growth, aur operational inefficiencies ko drop-down visual format me samajhna hai.
+
+Maine data ko query karne ke liye **SQL** aur analytics ko visually represent karne ke liye **Power BI** ka use kiya hai.
+
+---
+
+## Tech Stack Used 💻
+* **Database / Query Tool:** SQL (POSTGRESQL / MS SQL Server)
+* **Data Visualization Tool:** Power BI Desktop
+* **Data Source:** Sample/Mock Ola Rides Dataset (CSV format)
+
+---
+
+## SQL Queries & Key Questions Answered 🔍
+Maine Database se insights nikalne ke liye kai tarah ki SQL queries likhi hain, jo niche di gayi hain:
+
+**1. Retrieve all successful bookings:** Total kitni bookings successful rahin?
+```sql
+SELECT COUNT(*) AS Successful_Bookings 
+FROM rides_data 
+WHERE booking_status = 'Success';
+
+SELECT vehicle_type, AVG(distance_km) AS Avg_Distance 
+FROM rides_data 
+GROUP BY vehicle_type;SELECT driver_id, AVG(driver_rating) AS Avg_Rating, AVG(distance_km) AS Avg_Distance 
+FROM rides_data 
+GROUP BY driver_id 
+ORDER BY Avg_Rating DESC;
+
+SELECT COUNT(*) AS Canceled_By_Customer 
+FROM rides_data 
+WHERE booking_status = 'Canceled by Customer';
+
+SELECT customer_id, COUNT(booking_id) AS Total_Rides 
+FROM rides_data 
+GROUP BY customer_id 
+ORDER BY Total_Rides DESC 
+LIMIT 5;
+
+SELECT COUNT(*) AS Canceled_By_Driver 
+FROM rides_data 
+WHERE booking_status = 'Canceled by Driver';
+
+SELECT COUNT(*) AS UPI_Payments 
+FROM rides_data 
+WHERE payment_method = 'UPI' AND booking_status = 'Success';
+
+SELECT vehicle_type, AVG(customer_rating) AS Avg_Customer_Rating 
+FROM rides_data 
+GROUP BY vehicle_type;
+
+SELECT SUM(fare_amount) AS Total_Revenue 
+FROM rides_data 
+WHERE booking_status = 'Success';
