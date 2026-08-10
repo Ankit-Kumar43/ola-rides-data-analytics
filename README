@@ -1,5 +1,4 @@
 🚖 Ola Rides Performance Dashboard — SQL Analysis
-<!-- 🖼️ Drag \& drop your project banner/cover image here -->
 
 📌 Overview
 This project analyzes Ola ride booking data using SQL (PostgreSQL) to uncover patterns in bookings, cancellations, ride distances, ratings, and revenue. The SQL layer powers the connected Power BI dashboard, turning raw ride records into decision-ready insights.
@@ -34,10 +33,6 @@ CREATE TABLE ola (
 -- Fix time column type
 ALTER TABLE ola ALTER COLUMN "time" TYPE TIME USING "time";
 ```
-📸 Screenshots
-> Image lives in a `screenshots/` folder in this repo — upload `OLA\_DASHBOARD.png` there (exact filename), and it'll render below automatically.
-Power BI Dashboard
-
 
 ❓ Business Questions & SQL Views
 1. Retrieve all successful bookings
@@ -108,15 +103,15 @@ GROUP BY booking\_status;
 ```
 📂 Views Summary
 View Name	Purpose
-successful_booking	All successfully completed bookings
-ride_distance_each_vehical_type	Avg ride distance by vehicle type
-canceled_rides_by_Customer	Count of customer-canceled rides
-Top_5_customer	Top 5 customers by ride volume
-canceled_rides_by_Driver	Count of driver-canceled rides
-avg_driver_rating	Avg driver rating by vehicle type
-avg_customer_rating	Avg customer rating by vehicle type
-UPI_payment_method	Successful bookings paid via UPI
-total_booking_value	Total revenue from successful rides
+successful_booking	All                   successfully completed bookings
+ride_distance_each_vehical_type	          Avg ride distance by vehicle type
+canceled_rides_by_Customer	              Count of customer-canceled rides
+Top_5_customer	                          Top 5 customers by ride volume
+canceled_rides_by_Driver	              Count of driver-canceled rides
+avg_driver_rating	                      Avg driver rating by vehicle type
+avg_customer_rating	                      Avg customer rating by vehicle type
+UPI_payment_method	                      Successful bookings paid via UPI
+total_booking_value	                      Total revenue from successful rides
 🚀 How to Run
 Create the `ola` table using the schema above.
 Import your Ola ride booking dataset into the table.
@@ -124,8 +119,9 @@ Run the `ALTER TABLE` statement to fix the `time` column type.
 Execute each `CREATE VIEW` statement to build the analysis views.
 Query the views (e.g. `SELECT \* FROM successful\_booking;`) to explore the results.
 Connect the views to Power BI (or any BI tool) for visualization.
+
 📊 Key Insights
-<!-- Add 3-4 bullet points here once you've reviewed the query outputs — e.g. total revenue, cancellation rate, most-booked vehicle type. -->
+
 🔗 Connect with Me
 GitHub: Ankit-Kumar43
 LinkedIn: ankit-kumar-881034396
