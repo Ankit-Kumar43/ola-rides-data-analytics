@@ -1,57 +1,135 @@
-# Ola Rides Data Analytics Project 🚕
+🚖 Ola Rides Performance Dashboard — SQL Analysis
+<!-- 🖼️ Drag & drop your project banner/cover image here -->
 
-## Project Overview
-Is project me maine **Ola Rides** ke dataset ka use karke ride-sharing business ke key performance indicators (KPIs) aur trends ko analyze kiya hai. Is project ka main maqsad ride cancellations, customer satisfaction, revenue growth, aur operational inefficiencies ko drop-down visual format me samajhna hai.
-
-Maine data ko query karne ke liye **SQL** aur analytics ko visually represent karne ke liye **Power BI** ka use kiya hai.
-
----
-
-## Tech Stack Used 💻
-* **Database / Query Tool:** SQL (POSTGRESQL / MS SQL Server)
-* **Data Visualization Tool:** Power BI Desktop
-* **Data Source:** Sample/Mock Ola Rides Dataset (CSV format)
-
----
-
-## SQL Queries & Key Questions Answered 🔍
-Maine Database se insights nikalne ke liye kai tarah ki SQL queries likhi hain, jo niche di gayi hain:
-
-**1. Retrieve all successful bookings:** Total kitni bookings successful rahin?
+📌 Overview
+This project analyzes Ola ride booking data using SQL (PostgreSQL) to uncover patterns in bookings, cancellations, ride distances, ratings, and revenue. The SQL layer powers the connected Power BI dashboard, turning raw ride records into decision-ready insights.
+🧰 Tech Stack
+Stage	Tool
+Data Cleaning	Excel
+Data Querying & Analysis	PostgreSQL (SQL)
+Visualization	Power BI
+🗃 Database Schema
 ```sql
-SELECT COUNT(*) AS Successful_Bookings 
-FROM rides_data 
+CREATE TABLE ola (
+    date TIMESTAMP,
+    time TIMESTAMP,
+    bokking_id VARCHAR(200),
+    booking_status VARCHAR(250),
+    customer_id VARCHAR(255),
+    vehical_type TEXT,
+    pickup_location VARCHAR(255),
+    drop_location VARCHAR(255),
+    v_cat VARCHAR(200),
+    c_cat VARCHAR(200),
+    canceled_by_customer TEXT,
+    canceled_by_driver TEXT,
+    incomplete_rides VARCHAR(200),
+    incomplete_rides_reason VARCHAR(200),
+    booking_value VARCHAR(180),
+    payment_method VARCHAR(150),
+    ride_distance INT,
+    driver_rating VARCHAR(250)
+);
+
+-- Fix time column type
+ALTER TABLE ola ALTER COLUMN "time" TYPE TIME USING "time";
+```
+📸 Screenshots
+Sample Data / Table View
+
+
+Power BI Dashboard
+
+
+❓ Business Questions & SQL Views
+1. Retrieve all successful bookings
+```sql
+CREATE VIEW successful_booking AS
+SELECT * FROM ola
 WHERE booking_status = 'Success';
-
-SELECT vehicle_type, AVG(distance_km) AS Avg_Distance 
-FROM rides_data 
-GROUP BY vehicle_type;SELECT driver_id, AVG(driver_rating) AS Avg_Rating, AVG(distance_km) AS Avg_Distance 
-FROM rides_data 
-GROUP BY driver_id 
-ORDER BY Avg_Rating DESC;
-
-SELECT COUNT(*) AS Canceled_By_Customer 
-FROM rides_data 
+```
+2. Average ride distance per vehicle type
+```sql
+CREATE VIEW ride_distance_each_vehical_type AS
+SELECT vehical_type, AVG(ride_distance) AS avg_distance
+FROM ola
+GROUP BY vehical_type;
+```
+3. Total rides canceled by customers
+```sql
+CREATE VIEW canceled_rides_by_Customer AS
+SELECT COUNT(*) FROM ola
 WHERE booking_status = 'Canceled by Customer';
-
-SELECT customer_id, COUNT(booking_id) AS Total_Rides 
-FROM rides_data 
-GROUP BY customer_id 
-ORDER BY Total_Rides DESC 
+```
+4. Top 5 customers by ride count
+```sql
+CREATE VIEW Top_5_customer AS
+SELECT customer_id, COUNT(bokking_id) AS total_rides
+FROM ola
+GROUP BY customer_id
+ORDER BY total_rides DESC
 LIMIT 5;
-
-SELECT COUNT(*) AS Canceled_By_Driver 
-FROM rides_data 
+```
+5. Total rides canceled by drivers
+```sql
+CREATE VIEW canceled_rides_by_Driver AS
+SELECT COUNT(*) FROM ola
 WHERE booking_status = 'Canceled by Driver';
+```
+6. Average driver rating by vehicle type
+```sql
+CREATE VIEW avg_driver_rating AS
+SELECT vehical_type, AVG(driver_rating::NUMERIC) AS avg_rating
+FROM ola
+WHERE driver_rating IS NOT NULL
+  AND driver_rating != 'null' AND driver_rating != ''
+GROUP BY vehical_type;
+```
+7. Average customer rating by vehicle type
+```sql
+CREATE VIEW avg_customer_rating AS
+SELECT vehical_type, AVG(customer_rating::NUMERIC) AS avg_rating
+FROM ola
+WHERE customer_rating IS NOT NULL
+  AND customer_rating != 'null' AND customer_rating != ''
+GROUP BY vehical_type;
+```
+8. Successful bookings paid via UPI
+```sql
+CREATE VIEW UPI_payment_method AS
+SELECT * FROM ola
+WHERE payment_method = 'UPI';
+```
+9. Total booking value of successful rides
+```sql
+CREATE VIEW total_booking_value AS
+SELECT booking_status, SUM(booking_value::NUMERIC) AS total_booking
+FROM ola
+WHERE booking_status = 'Success'
+GROUP BY booking_status;
+```
+📂 Views Summary
+View Name	Purpose
+    successful_booking	                                               All successfully completed bookings
+    ride_distance_each_vehical_type                                    Avg ride distance by vehicle type
+    canceled_rides_by_Customer	                                       Count of customer-canceled rides
+    Top_5_customer	                                                   Top 5 customers by ride volume
+    canceled_rides_by_Driver	                                         Count of driver-canceled rides
+    avg_driver_rating	                                                 Avg driver rating by vehicle type
+    avg_customer_rating	                                               Avg customer rating by vehicle type
+    UPI_payment_method	                                               Successful bookings paid via UPI
+    total_booking_value	                                               Total revenue from successful rides
 
-SELECT COUNT(*) AS UPI_Payments 
-FROM rides_data 
-WHERE payment_method = 'UPI' AND booking_status = 'Success';
+🚀 How to Run
 
-SELECT vehicle_type, AVG(customer_rating) AS Avg_Customer_Rating 
-FROM rides_data 
-GROUP BY vehicle_type;
-
-SELECT SUM(fare_amount) AS Total_Revenue 
-FROM rides_data 
-WHERE booking_status = 'Success';
+1 Create the `ola` table using the schema above.
+2 Import your Ola ride booking dataset into the table.
+3 Run the `ALTER TABLE` statement to fix the `time` column type.
+4 Execute each `CREATE VIEW` statement to build the analysis views.
+5 Query the views (e.g. `SELECT * FROM successful_booking;`) to explore the results.
+6 Connect the views to Power BI (or any BI tool) for visualization.
+📊 Key Insights
+<!-- Add 3-4 bullet points here once you've reviewed the query outputs — e.g. total revenue, cancellation rate, most-booked vehicle type. -->
+🔗 Connect with Me
+GitHub: Ankit-Kumar43
+LinkedIn: ankit-kumar-881034396
