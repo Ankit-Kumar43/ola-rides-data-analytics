@@ -37,7 +37,7 @@ ALTER TABLE ola ALTER COLUMN "time" TYPE TIME USING "time";
 📸 Screenshots
 > Image lives in a `screenshots/` folder in this repo — upload `OLA\_DASHBOARD.png` there (exact filename), and it'll render below automatically.
 Power BI Dashboard
-![Power BI Dashboard](screenshots/OLA_DASHBOARD.png)
+
 
 ❓ Business Questions & SQL Views
 1. Retrieve all successful bookings
